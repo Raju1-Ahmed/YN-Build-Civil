@@ -10,6 +10,28 @@ const projectTypesByService = {
   'Property Renovations': ['Interior & Exterior Renovations', 'Home Extensions', 'Property Improvements'],
 };
 
+const projectFilters = document.querySelectorAll('.project-filter');
+const projectCards = document.querySelectorAll('.project-card-page');
+
+projectFilters.forEach((filter) => {
+  filter.addEventListener('click', () => {
+    const category = filter.dataset.category;
+
+    projectFilters.forEach((item) => {
+      const isActive = item === filter;
+      item.classList.toggle('is-active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
+
+    projectCards.forEach((card) => {
+      const shouldShow = category === 'All Projects' || card.dataset.category === category;
+      card.hidden = !shouldShow;
+    });
+
+    window.dataLayer.push({ event: 'project_filter_click', category });
+  });
+});
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.primary-navigation');
 const servicesMenu = document.querySelector('.services-menu');
