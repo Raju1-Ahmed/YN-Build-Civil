@@ -1303,12 +1303,37 @@ a {
 
 .projects-page-hero {
   padding-block: clamp(5rem, 10vw, 9rem);
+  position: relative;
+  min-height: 620px;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
   background: #101820;
   color: #f7f8f4;
 }
 
+.projects-page-hero__media,
+.projects-page-hero__media img,
+.projects-page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.projects-page-hero__media img {
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.projects-page-hero__overlay {
+  background: linear-gradient(90deg, rgb(10 16 21 / 88%) 0%, rgb(10 16 21 / 63%) 48%, rgb(10 16 21 / 22%) 100%);
+}
+
 .projects-page-hero__inner {
   max-width: 1000px;
+  position: relative;
+  z-index: 1;
 }
 
 .projects-page-hero .section-eyebrow,
