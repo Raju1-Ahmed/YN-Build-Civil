@@ -36,7 +36,71 @@
           <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
             <a class="nav-link is-active" href="/">Home</a>
             <a class="nav-link" href="#about">About Us</a>
-            <a class="nav-link" href="#services">Services</a>
+            <div class="services-menu">
+              <button class="nav-link services-trigger" type="button" aria-expanded="false" aria-controls="services-dropdown">
+                Services
+                <svg class="services-trigger__chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </button>
+              <div class="services-dropdown" id="services-dropdown" role="menu" aria-label="Services menu">
+                <a class="services-overview" href="#services">View all services <span aria-hidden="true">↗</span></a>
+
+                <div class="service-menu-group">
+                  <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="demolition-services">
+                    Demolition <span aria-hidden="true">+</span>
+                  </button>
+                  <div class="service-submenu" id="demolition-services" hidden>
+                    <a href="#services">Residential Demolition</a>
+                    <a href="#services">Commercial Demolition</a>
+                    <a href="#services">Site Clearing</a>
+                  </div>
+                </div>
+
+                <div class="service-menu-group">
+                  <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="civil-works-services">
+                    Civil Works <span aria-hidden="true">+</span>
+                  </button>
+                  <div class="service-submenu" id="civil-works-services" hidden>
+                    <a href="#services">Subdivisions</a>
+                    <a href="#services">Land Clearing</a>
+                    <a href="#services">Civil Plumbing</a>
+                  </div>
+                </div>
+
+                <div class="service-menu-group">
+                  <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="building-services">
+                    Building &amp; Construction <span aria-hidden="true">+</span>
+                  </button>
+                  <div class="service-submenu" id="building-services" hidden>
+                    <a href="#services">Residential Construction</a>
+                    <a href="#services">General Building Construction</a>
+                    <a href="#services">Structural Works</a>
+                  </div>
+                </div>
+
+                <div class="service-menu-group">
+                  <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="new-build-services">
+                    New Builds <span aria-hidden="true">+</span>
+                  </button>
+                  <div class="service-submenu" id="new-build-services" hidden>
+                    <a href="#services">House Builds</a>
+                    <a href="#services">House &amp; Land Packages</a>
+                  </div>
+                </div>
+
+                <div class="service-menu-group">
+                  <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="renovation-services">
+                    Property Renovations <span aria-hidden="true">+</span>
+                  </button>
+                  <div class="service-submenu" id="renovation-services" hidden>
+                    <a href="#services">Interior &amp; Exterior Renovations</a>
+                    <a href="#services">Home Extensions</a>
+                    <a href="#services">Property Improvements</a>
+                  </div>
+                </div>
+              </div>
+            </div>
             <a class="nav-link" href="#projects">Projects</a>
             <a class="nav-link" href="#contact">Contact Us</a>
             <a class="quote-button" href="#quote">Request a Free Quote <span aria-hidden="true">↗</span></a>
