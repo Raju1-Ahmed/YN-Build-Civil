@@ -20,7 +20,7 @@
       <div class="nav-shell">
         <div class="container nav-container">
           <a class="brand" href="/" aria-label="YN Build & Civil home">
-            <img class="brand__logo" src="" alt="YN Build & Civil" width="2172" height="724" />
+            <img class="brand__logo" src="/assets/yn-build-civil-logo.png" alt="YN Build & Civil" width="2172" height="724" />
           </a>
 
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
@@ -43,74 +43,274 @@
                   <path d="m3 6 5 5 5-5" />
                 </svg>
               </button>
-              <div class="services-dropdown" id="services-dropdown" role="menu" aria-label="Services menu">
-                <a class="services-overview" href="#services">View all services <span aria-hidden="true">↗</span></a>
-
+              <div class="services-dropdown" id="services-dropdown" aria-label="Services menu">
                 <div class="service-menu-group">
                   <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="demolition-services">
-                    Demolition <span aria-hidden="true">+</span>
+                    Demolition <span class="category-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="service-submenu" id="demolition-services" hidden>
-                    <a href="#services">Residential Demolition</a>
-                    <a href="#services">Commercial Demolition</a>
-                    <a href="#services">Site Clearing</a>
+                    <a href="#service-demolition">Residential Demolition</a>
+                    <a href="#service-demolition">Commercial Demolition</a>
+                    <a href="#service-demolition">Site Clearing</a>
                   </div>
                 </div>
 
                 <div class="service-menu-group">
                   <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="civil-works-services">
-                    Civil Works <span aria-hidden="true">+</span>
+                    Civil Works <span class="category-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="service-submenu" id="civil-works-services" hidden>
-                    <a href="#services">Subdivisions</a>
-                    <a href="#services">Land Clearing</a>
-                    <a href="#services">Civil Plumbing</a>
+                    <a href="#service-civil-works">Subdivisions</a>
+                    <a href="#service-civil-works">Land Clearing</a>
+                    <a href="#service-civil-works">Civil Plumbing</a>
                   </div>
                 </div>
 
                 <div class="service-menu-group">
                   <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="building-services">
-                    Building &amp; Construction <span aria-hidden="true">+</span>
+                    Building &amp; Construction <span class="category-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="service-submenu" id="building-services" hidden>
-                    <a href="#services">Residential Construction</a>
-                    <a href="#services">General Building Construction</a>
-                    <a href="#services">Structural Works</a>
+                    <a href="#service-building-construction">Residential Construction</a>
+                    <a href="#service-building-construction">General Building Construction</a>
+                    <a href="#service-building-construction">Structural Works</a>
                   </div>
                 </div>
 
                 <div class="service-menu-group">
                   <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="new-build-services">
-                    New Builds <span aria-hidden="true">+</span>
+                    New Builds <span class="category-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="service-submenu" id="new-build-services" hidden>
-                    <a href="#services">House Builds</a>
-                    <a href="#services">House &amp; Land Packages</a>
+                    <a href="#service-new-builds">House Builds</a>
+                    <a href="#service-new-builds">House &amp; Land Packages</a>
                   </div>
                 </div>
 
                 <div class="service-menu-group">
                   <button class="service-category-toggle" type="button" aria-expanded="false" aria-controls="renovation-services">
-                    Property Renovations <span aria-hidden="true">+</span>
+                    Property Renovations <span class="category-icon" aria-hidden="true">+</span>
                   </button>
                   <div class="service-submenu" id="renovation-services" hidden>
-                    <a href="#services">Interior &amp; Exterior Renovations</a>
-                    <a href="#services">Home Extensions</a>
-                    <a href="#services">Property Improvements</a>
+                    <a href="#service-property-renovations">Interior &amp; Exterior Renovations</a>
+                    <a href="#service-property-renovations">Home Extensions</a>
+                    <a href="#service-property-renovations">Property Improvements</a>
                   </div>
                 </div>
               </div>
             </div>
             <a class="nav-link" href="#projects">Projects</a>
-            <a class="nav-link" href="#contact">Contact Us</a>
-            <a class="quote-button" href="#quote">Request a Free Quote <span aria-hidden="true">↗</span></a>
+            <a class="nav-link" href="mailto:adam@ynbuildandcivil.com.au?subject=Contact%20YN%20Build%20%26%20Civil">Contact Us</a>
+            <a class="quote-button" href="/quote.html">
+              Request a Free Quote
+              <svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg>
+            </a>
           </nav>
         </div>
       </div>
     </header>
 
-    <main class="page-placeholder">
-      <p>Homepage sections are coming next.</p>
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <img class="hero__image" src="/assets/hero-construction-site.png" alt="" width="1672" height="941" fetchpriority="high" />
+        </div>
+        <div class="container hero__content">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Brisbane construction &amp; civil works</p>
+            <h1 id="hero-title">Built for the work ahead.</h1>
+            <p class="hero__lede">From demolition and civil works to new builds and property renovations, YN Build &amp; Civil helps move your project forward.</p>
+            <div class="hero__actions">
+              <a class="quote-button" href="/quote.html">Request a Free Quote <svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
+              <a class="hero__phone" href="tel:+61431270377"><span class="hero__phone-label">Talk to our team</span><strong>0431 270 377</strong></a>
+            </div>
+          </div>
+          <div class="hero__proof" aria-label="Our service areas">
+            <span>Demolition</span>
+            <span>Civil Works</span>
+            <span>Building &amp; Construction</span>
+            <span>New Builds</span>
+            <span>Renovations</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-overview" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="services-overview__intro">
+            <div>
+              <p class="section-eyebrow">Our services</p>
+              <h2 id="services-title">The right work, clearly scoped.</h2>
+            </div>
+            <p>Explore the five areas YN Build &amp; Civil is prepared to help with across Brisbane.</p>
+          </div>
+
+          <div class="service-list">
+            <article class="service-row" id="service-demolition">
+              <div class="service-row__image"><img src="/assets/services/demolition.jpg" alt="Site preparation and demolition work" width="848" height="1131" loading="lazy" /></div>
+              <div class="service-row__content">
+                <p class="service-row__number">01 / Demolition</p>
+                <h3>Demolition</h3>
+                <p>Prepare your site for what comes next with focused demolition and clearing services.</p>
+                <ul class="service-row__list">
+                  <li>Residential Demolition</li>
+                  <li>Commercial Demolition</li>
+                  <li>Site Clearing</li>
+                </ul>
+                <a class="text-link" href="#service-demolition">View Service <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-row service-row--reverse" id="service-civil-works">
+              <div class="service-row__image"><img src="/assets/services/civil-works.jpg" alt="Civil works road construction and paving" width="1536" height="1024" loading="lazy" /></div>
+              <div class="service-row__content">
+                <p class="service-row__number">02 / Civil Works</p>
+                <h3>Civil Works</h3>
+                <p>Move a subdivision, land preparation or site infrastructure project forward with practical civil works.</p>
+                <ul class="service-row__list">
+                  <li>Subdivisions</li>
+                  <li>Land Clearing</li>
+                  <li>Civil Plumbing</li>
+                </ul>
+                <a class="text-link" href="#service-civil-works">View Service <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-row" id="service-building-construction">
+              <div class="service-row__image"><img src="/assets/services/building-construction.jpg" alt="Building construction with brickwork and roof framing" width="1600" height="1200" loading="lazy" /></div>
+              <div class="service-row__content">
+                <p class="service-row__number">03 / Building &amp; Construction</p>
+                <h3>Building &amp; Construction</h3>
+                <p>Bring the structure of your project together with building, construction and structural work.</p>
+                <ul class="service-row__list">
+                  <li>Residential Construction</li>
+                  <li>General Building Construction</li>
+                  <li>Structural Works</li>
+                </ul>
+                <a class="text-link" href="#service-building-construction">View Service <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-row service-row--reverse" id="service-new-builds">
+              <div class="service-row__image"><img src="/assets/services/new-builds.jpg" alt="Completed homes in a new-build development" width="1600" height="1067" loading="lazy" /></div>
+              <div class="service-row__content">
+                <p class="service-row__number">04 / New Builds</p>
+                <h3>New Builds</h3>
+                <p>Start with a clear foundation for a new home or a house and land package.</p>
+                <ul class="service-row__list">
+                  <li>House Builds</li>
+                  <li>House &amp; Land Packages</li>
+                </ul>
+                <a class="text-link" href="#service-new-builds">View Service <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-row" id="service-property-renovations">
+              <div class="service-row__image"><img src="/assets/services/property-renovations.jpg" alt="Property improvement and site works" width="2048" height="1536" loading="lazy" /></div>
+              <div class="service-row__content">
+                <p class="service-row__number">05 / Property Renovations</p>
+                <h3>Property Renovations</h3>
+                <p>Improve the way your existing property works, looks and feels with focused renovation support.</p>
+                <ul class="service-row__list">
+                  <li>Interior &amp; Exterior Renovations</li>
+                  <li>Home Extensions</li>
+                  <li>Property Improvements</li>
+                </ul>
+                <a class="text-link" href="#service-property-renovations">View Service <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="container about-section__grid">
+          <div class="about-section__media">
+            <img src="/assets/about-site-progress.jpg" alt="Civil works and site preparation in progress" width="1600" height="1200" loading="lazy" />
+            <span class="about-section__label">YN Build &amp; Civil</span>
+          </div>
+          <div class="about-section__content">
+            <p class="section-eyebrow">About YN Build &amp; Civil</p>
+            <h2 id="about-title">A clear way forward for your project.</h2>
+            <p>YN Build &amp; Civil brings demolition, civil works, building and construction, new builds, and property renovations together under one clear service offering.</p>
+            <p>Based in Browns Plains, Brisbane, we give your project a direct place to start—whether you are preparing a site, building from the ground up, or improving an existing property.</p>
+            <div class="about-section__details" aria-label="YN Build & Civil details">
+              <div>
+                <strong>Brisbane based</strong>
+                <span>84 Browns Plains Rd, Browns Plains</span>
+              </div>
+              <div>
+                <strong>Five service areas</strong>
+                <span>From demolition to renovations</span>
+              </div>
+            </div>
+            <a class="text-link" href="mailto:adam@ynbuildandcivil.com.au?subject=Project%20Enquiry">Talk about your project <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="projects-section__intro">
+            <div>
+              <p class="section-eyebrow">Featured projects</p>
+              <h2 id="projects-title">Work that moves things forward.</h2>
+            </div>
+            <p>Selected project visuals from the YN Build &amp; Civil asset collection.</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card project-card--featured" id="project-site-preparation">
+              <a class="project-card__image" href="#project-site-preparation" aria-label="View Site Preparation and Drainage Works project">
+                <img src="/assets/services/demolition.jpg" alt="Site preparation and drainage works in progress" width="1600" height="1067" loading="lazy" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Brisbane, QLD</span><span>Demolition &amp; Civil Works</span></div>
+                <h3>Site Preparation &amp; Drainage Works</h3>
+                <p>Groundwork and site preparation imagery representing the practical work that gets a project moving.</p>
+                <a class="text-link" href="#project-site-preparation">View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" id="project-roadworks">
+              <a class="project-card__image" href="#project-roadworks" aria-label="View Roadworks and Asphalt Preparation project">
+                <img src="/assets/services/civil-works.jpg" alt="Roadworks and civil works preparation" width="1600" height="1067" loading="lazy" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Brisbane, QLD</span><span>Civil Works</span></div>
+                <h3>Roadworks &amp; Asphalt Preparation</h3>
+                <p>Coordinated civil works for access, preparation and a dependable project base.</p>
+                <a class="text-link" href="#project-roadworks">View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" id="project-new-build">
+              <a class="project-card__image" href="#project-new-build" aria-label="View Residential Construction project">
+                <img src="/assets/services/building-construction.jpg" alt="Residential building construction in progress" width="1600" height="1067" loading="lazy" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Brisbane, QLD</span><span>Building &amp; Construction</span></div>
+                <h3>Residential Construction</h3>
+                <p>A build-focused visual showing the structure and momentum behind a new residential project.</p>
+                <a class="text-link" href="#project-new-build">View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" id="project-house-land">
+              <a class="project-card__image" href="#project-house-land" aria-label="View House and Land Packages project">
+                <img src="/assets/services/new-builds.jpg" alt="Completed homes in a new-build development" width="1600" height="1067" loading="lazy" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Brisbane, QLD</span><span>New Builds</span></div>
+                <h3>House &amp; Land Packages</h3>
+                <p>New-build imagery for clients planning a complete path from land preparation to home completion.</p>
+                <a class="text-link" href="#project-house-land">View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <script type="module" src="/src/main.js"></script>
