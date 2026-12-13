@@ -3,11 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="YN Build & Civil frontend" />
+    <meta name="description" content="YN Build & Civil provides demolition, civil works, building and construction, new builds, and property renovations in Brisbane." />
+    <meta name="theme-color" content="#101820" />
     <title>YN Build &amp; Civil</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <header class="site-header">
+      <div class="utility-bar">
+        <div class="container utility-bar__inner">
+          <a href="tel:+61431270377">0431 270 377</a>
+          <a href="mailto:adam@ynbuildandcivil.com.au">adam@ynbuildandcivil.com.au</a>
+          <span>Brisbane, QLD</span>
+        </div>
+      </div>
+
+      <div class="nav-shell">
+        <div class="container nav-container">
+          <a class="brand" href="/" aria-label="YN Build & Civil home">
+            <img class="brand__logo" src="" alt="YN Build & Civil" width="2172" height="724" />
+          </a>
+
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+            <a class="nav-link is-active" href="/">Home</a>
+            <a class="nav-link" href="#about">About Us</a>
+            <a class="nav-link" href="#services">Services</a>
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#contact">Contact Us</a>
+            <a class="quote-button" href="#quote">Request a Free Quote <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-placeholder">
+      <p>Homepage sections are coming next.</p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
