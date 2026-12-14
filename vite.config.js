@@ -8,6 +8,10 @@ const pageInputs = [
   'projects.html',
   'contact.html',
   'quote.html',
+  'service-category.html',
+  'demolition.html',
+  'civil-works.html',
+  'building-construction.html',
   'privacy.html',
   'terms.html',
 ].reduce((inputs, page) => {

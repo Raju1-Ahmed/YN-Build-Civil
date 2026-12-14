@@ -15,11 +15,74 @@ html {
 }
 
 body {
+  scroll-padding-top: 1rem;
+}
+
+body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: #f7f8f4;
   color: #101820;
+}
+
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: #101820;
+  box-shadow: 0 14px 32px rgb(16 24 32 / 24%);
+  color: #f7f8f4;
+  opacity: 0;
+  pointer-events: none;
+  text-decoration: none;
+  transform: translateY(0.75rem);
+  transition: opacity 180ms ease, transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: #ffd21c;
+  border-color: #ffd21c;
+  color: #101820;
+  transform: translateY(-0.2rem);
+}
+
+.back-to-top svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.back-to-top__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 a {
@@ -202,6 +265,27 @@ a {
   border-top: 1px solid rgb(255 255 255 / 10%);
 }
 
+.service-category-heading {
+  display: flex;
+  align-items: stretch;
+}
+
+.service-category-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 0.75rem 0.85rem;
+  color: #f7f8f4;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-category-link:hover,
+.service-category-link:focus-visible {
+  color: #ffd21c;
+}
+
 .service-category-toggle {
   display: flex;
   align-items: center;
@@ -221,6 +305,11 @@ a {
 .service-category-toggle:focus-visible,
 .service-category-toggle.is-open {
   color: #ffd21c;
+}
+
+.service-category-heading .service-category-toggle {
+  width: auto;
+  padding-inline: 0.85rem;
 }
 
 .category-icon {
@@ -1598,6 +1687,536 @@ a {
   line-height: 1.7;
 }
 
+.civil-service-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.civil-service-jump-links a {
+  color: #101820;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.construction-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(390px, 0.88fr);
+  min-height: min(760px, calc(100vh - 112px));
+  background: #101820;
+  color: #f7f8f4;
+}
+
+.construction-hero__image {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  background: #26363b;
+  overflow: hidden;
+}
+
+.construction-hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.92) contrast(1.04);
+}
+
+.construction-hero__image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(16 24 32 / 4%), rgb(16 24 32 / 72%));
+  content: "";
+  pointer-events: none;
+}
+
+.construction-hero__image-note,
+.construction-hero__index {
+  position: absolute;
+  z-index: 1;
+}
+
+.construction-hero__image-note {
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.25rem, 4vw, 3.5rem);
+  display: grid;
+  gap: 0.35rem;
+  max-width: 15rem;
+  padding-left: 1rem;
+  border-left: 2px solid #ffd21c;
+}
+
+.construction-hero__image-note span {
+  color: #ffd21c;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.construction-hero__image-note strong {
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.construction-hero__index {
+  top: 1.5rem;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  color: #f7f8f4;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.construction-hero__index i {
+  margin-inline: 0.3rem;
+  color: #ffd21c;
+  font-style: normal;
+}
+
+.construction-hero__body {
+  background: #101820;
+}
+
+.construction-hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.65fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: 100%;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.construction-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.25rem;
+  color: #ffd21c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.construction-hero__eyebrow span {
+  width: 2.5rem;
+  height: 1px;
+  background: #ffd21c;
+}
+
+.construction-hero__copy h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(3.2rem, 6.5vw, 5.75rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.construction-hero__copy > p {
+  max-width: 43ch;
+  margin: 1.5rem 0 1.75rem;
+  color: #cbd3ce;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.construction-hero__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 35rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.construction-hero__meta div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.construction-hero__meta strong {
+  color: #ffd21c;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.construction-hero__meta span {
+  color: #aebbb6;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.construction-hero__actions {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.construction-service-index {
+  display: grid;
+  width: 100%;
+  gap: 0.6rem;
+}
+
+.construction-service-index a {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.55rem;
+  width: 100%;
+  padding-block: 0.55rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: #f7f8f4;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.construction-service-index a span {
+  color: #ffd21c;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.construction-services {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #e9ece7;
+  color: #101820;
+}
+
+.construction-services__intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.construction-services__intro h2,
+.construction-enquiry h2 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.construction-services__intro > p {
+  max-width: 43ch;
+  margin: 0;
+  color: #52605d;
+  line-height: 1.7;
+}
+
+.construction-service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-rows: repeat(2, minmax(270px, auto));
+  gap: 1rem;
+}
+
+.construction-service-card {
+  min-width: 0;
+  background: #101820;
+  color: #f7f8f4;
+  scroll-margin-top: 1.5rem;
+}
+
+.construction-service-card--feature {
+  grid-row: span 2;
+}
+
+.construction-service-card__image {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #26363b;
+}
+
+.construction-service-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.construction-service-card:hover .construction-service-card__image img {
+  transform: scale(1.025);
+}
+
+.construction-service-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.construction-service-card__label {
+  margin: 0 0 0.75rem;
+  color: #ffd21c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.construction-service-card h2 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.construction-service-card__body > p:not(.construction-service-card__label) {
+  max-width: 44ch;
+  margin: 1rem 0 1.35rem;
+  color: #cbd3ce;
+  line-height: 1.6;
+}
+
+.construction-service-card .text-link {
+  margin-top: auto;
+  color: #f7f8f4;
+}
+
+.construction-service-card--feature .construction-service-card__image img {
+  min-height: 360px;
+}
+
+.construction-service-card--compact {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+  min-height: 285px;
+}
+
+.construction-service-card--compact .construction-service-card__image img {
+  min-height: 285px;
+}
+
+.construction-service-card--compact .construction-service-card__body {
+  padding: clamp(1.35rem, 2.4vw, 2.1rem);
+}
+
+.construction-service-card--compact h2 {
+  font-size: clamp(1.5rem, 2.25vw, 2.15rem);
+}
+
+.construction-service-card--compact .construction-service-card__body > p:not(.construction-service-card__label) {
+  font-size: 0.92rem;
+}
+
+.construction-project-brief {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #f7f8f4;
+  color: #101820;
+}
+
+.construction-project-brief__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+}
+
+.construction-project-brief h2,
+.construction-questions h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.4vw, 4.3rem);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.construction-project-brief__intro > p {
+  max-width: 40ch;
+  margin: 1.25rem 0 0;
+  color: #52605d;
+  line-height: 1.7;
+}
+
+.construction-project-brief__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.construction-project-brief__list li {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.65fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.2rem;
+  border-top: 1px solid #cbd3ce;
+}
+
+.construction-project-brief__list strong {
+  font-size: 0.95rem;
+}
+
+.construction-project-brief__list span {
+  max-width: 46ch;
+  color: #52605d;
+  line-height: 1.6;
+}
+
+.construction-questions {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #101820;
+  color: #f7f8f4;
+}
+
+.construction-questions__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+}
+
+.construction-questions__list details {
+  padding-block: 1.15rem;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+}
+
+.construction-questions__list details:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 22%);
+}
+
+.construction-questions__list summary {
+  color: #f7f8f4;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.construction-questions__list details p {
+  max-width: 62ch;
+  margin: 0.85rem 0 0;
+  color: #cbd3ce;
+  line-height: 1.65;
+}
+
+.construction-enquiry {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: #ffd21c;
+  color: #101820;
+}
+
+.construction-enquiry__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.construction-enquiry h2 {
+  max-width: 12ch;
+}
+
+.construction-enquiry p {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .construction-hero {
+    display: block;
+    min-height: 0;
+  }
+
+  .construction-hero__image,
+  .construction-hero__image img {
+    min-height: 500px;
+  }
+
+  .construction-hero__content,
+  .construction-project-brief__grid,
+  .construction-questions__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .construction-hero__content {
+    align-items: start;
+  }
+
+  .construction-services__intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .construction-service-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .construction-service-card--feature {
+    grid-row: auto;
+  }
+
+  .construction-enquiry__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 580px) {
+  .construction-hero__image,
+  .construction-hero__image img {
+    min-height: 390px;
+  }
+
+  .construction-hero__content {
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .construction-hero__meta {
+    gap: 0.55rem;
+    margin-top: 2rem;
+  }
+
+  .construction-hero__meta strong {
+    font-size: 1.15rem;
+  }
+
+  .construction-hero__meta span {
+    font-size: 0.6rem;
+  }
+
+  .construction-project-brief__list li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .construction-service-card--feature .construction-service-card__image img {
+    min-height: 260px;
+  }
+
+  .construction-service-card--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .construction-service-card--compact .construction-service-card__image img {
+    min-height: 220px;
+  }
+
+  .construction-service-card--compact .construction-service-card__body {
+    min-height: 250px;
+    padding: 1.5rem;
+  }
+}
+
 .service-detail-list {
   background: #101820;
 }
@@ -1606,6 +2225,10 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 620px;
+}
+
+.service-detail-row[id] {
+  scroll-margin-top: 1.5rem;
 }
 
 .service-detail-row--reverse .service-detail-row__image {
@@ -1938,6 +2561,211 @@ a {
 }
 
 .contact-quote-section .quote-button {
+  background: #101820;
+  color: #f7f8f4;
+}
+
+.service-category-page {
+  background: #f7f8f4;
+  color: #101820;
+}
+
+.service-category-hero {
+  position: relative;
+  min-height: 640px;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: #101820;
+  color: #f7f8f4;
+}
+
+.service-category-hero__media,
+.service-category-hero__media img,
+.service-category-hero__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.service-category-hero__media img {
+  object-fit: cover;
+}
+
+.service-category-hero__overlay {
+  background: linear-gradient(90deg, rgb(10 16 21 / 91%) 0%, rgb(10 16 21 / 70%) 50%, rgb(10 16 21 / 28%) 100%);
+}
+
+.service-category-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.service-category-hero .section-eyebrow,
+.service-category-visuals .section-eyebrow,
+.service-category-cta .section-eyebrow {
+  color: #ffd21c;
+}
+
+.service-category-hero h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+.service-category-hero__content > p:not(.section-eyebrow) {
+  max-width: 48ch;
+  margin: 1.5rem 0 2rem;
+  color: #d3dbd6;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.service-category-hero-meta {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr 0.7fr;
+  gap: 1px;
+  max-width: 900px;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: rgb(255 255 255 / 22%);
+}
+
+.service-category-hero-meta > div {
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+  min-height: 84px;
+  padding: 1rem 1.1rem;
+  background: rgb(16 24 32 / 94%);
+}
+
+.service-category-hero-meta span {
+  color: #ffd21c;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.service-category-hero-meta strong {
+  color: #f7f8f4;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.service-category-overview {
+  padding-block: clamp(5rem, 10vw, 9rem);
+  background: #f7f8f4;
+}
+
+.service-category-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(3rem, 9vw, 9rem);
+}
+
+.service-category-overview h2,
+.service-category-visuals h2,
+.service-category-cta h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.service-category-overview__grid > div:last-child > p {
+  max-width: 54ch;
+  margin: 0;
+  color: #52605d;
+  line-height: 1.7;
+}
+
+.service-category-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 2rem 0 0;
+  padding: 1.4rem 0 0;
+  border-top: 1px solid #c7d0c8;
+  list-style: none;
+}
+
+.service-category-list li {
+  position: relative;
+  padding-left: 1rem;
+  color: #101820;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.service-category-list li::before {
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: #ffd21c;
+  content: "";
+}
+
+.service-category-visuals {
+  padding-block: clamp(5rem, 10vw, 9rem);
+  background: #101820;
+  color: #f7f8f4;
+}
+
+.service-category-visuals__intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.service-category-visuals__intro > p {
+  max-width: 32ch;
+  margin: 0 0 0.25rem;
+  color: #bac5c0;
+  line-height: 1.65;
+}
+
+.service-category-gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+}
+
+.service-category-gallery img {
+  display: block;
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.service-category-gallery img + img {
+  height: 330px;
+  align-self: end;
+}
+
+.service-category-cta {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: #ffd21c;
+  color: #101820;
+}
+
+.service-category-cta__inner {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.service-category-cta .quote-button {
   background: #101820;
   color: #f7f8f4;
 }
@@ -2482,7 +3310,9 @@ a {
   .services-page-intro__grid,
   .services-page-cta__inner,
   .contact-details-section__grid,
-  .contact-quote-section__inner {
+  .contact-quote-section__inner,
+  .service-category-overview__grid,
+  .service-category-cta__inner {
     grid-template-columns: 1fr;
     align-items: start;
     flex-direction: column;
@@ -2490,6 +3320,11 @@ a {
   }
 
   .contact-pathways-section__intro {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .service-category-visuals__intro {
     align-items: start;
     flex-direction: column;
   }
@@ -2577,6 +3412,10 @@ a {
     min-height: 620px;
   }
 
+  .service-category-hero {
+    min-height: 620px;
+  }
+
   .service-detail-row__content {
     min-height: auto;
     padding-block: 4.5rem;
@@ -2589,6 +3428,24 @@ a {
   .contact-page-hero__actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .service-category-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .service-category-gallery img,
+  .service-category-gallery img + img {
+    height: 280px;
+  }
+
+  .service-category-hero-meta {
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+  }
+
+  .service-category-hero-meta > div {
+    min-height: auto;
   }
 
   .about-service-item {
