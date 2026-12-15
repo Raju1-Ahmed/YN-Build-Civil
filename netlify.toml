@@ -1,3 +1,18 @@
 [build]
   command = "node ./node_modules/vite/bin/vite.js build"
   publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/submit-enquiry"
+  to = "/.netlify/functions/submit-enquiry"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/admin/enquiries"
+  to = "/.netlify/functions/admin-enquiries"
+  status = 200
+  force = true

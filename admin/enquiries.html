@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Enquiries | YN Build &amp; Civil Admin</title>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <p class="section-eyebrow">YN Build &amp; Civil Admin</p>
+      <h1>Customer enquiries</h1>
+      <p id="admin-status" role="status">Loading enquiry records…</p>
+      <section id="enquiry-list" aria-live="polite" aria-label="Customer enquiry list"></section>
+    </main>
+    <script type="module">
+      const status = document.querySelector('#admin-status');
+      const list = document.querySelector('#enquiry-list');
+      fetch('/api/admin/enquiries', { headers: { Accept: 'application/json' } })
+        .then(async (response) => {
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || data.error || 'Admin storage is not configured.');
+          status.textContent = `${data.enquiries.length} enquiries loaded.`;
+          list.innerHTML = data.enquiries.map((enquiry) => `<article><h2>${enquiry.fullName}</h2><p>${enquiry.requiredService} · ${enquiry.location}</p></article>`).join('');
+        })
+        .catch((error) => {
+          status.textContent = error.message;
+          status.className = 'admin-error';
+        });
+    </script>
+  </body>
+</html>
