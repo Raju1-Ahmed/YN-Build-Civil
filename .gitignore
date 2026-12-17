@@ -3,6 +3,7 @@ node_modules/
 
 # Production build
 dist/
+cPanel-frontend-upload-*.zip
 
 # Local environment files
 .env
