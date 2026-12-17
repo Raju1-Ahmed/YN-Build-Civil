@@ -4,29 +4,183 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Enquiries | YN Build &amp; Civil Admin</title>
+    <title>Enquiries | YN Build &amp; Civil</title>
   </head>
   <body>
-    <main class="admin-shell">
-      <p class="section-eyebrow">YN Build &amp; Civil Admin</p>
-      <h1>Customer enquiries</h1>
-      <p id="admin-status" role="status">Loading enquiry records…</p>
-      <section id="enquiry-list" aria-live="polite" aria-label="Customer enquiry list"></section>
+    <section class="auth-screen" id="login-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <div class="brand-mark">YN<span>+</span></div>
+        <p class="eyebrow">YN Build &amp; Civil</p>
+        <h1 id="login-title">Enquiry workspace</h1>
+        <p class="intro">Sign in to review customer projects and download submitted documents.</p>
+        <form id="admin-login-form" class="auth-form">
+          <label>Email address<input name="email" type="email" autocomplete="username" required /></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+          <button type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          <p id="login-status" class="form-message" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <main class="workspace" id="dashboard-panel" hidden>
+      <header class="workspace-header">
+        <div class="workspace-brand"><div class="brand-mark">YN<span>+</span></div><div><strong>YN Build &amp; Civil</strong><small>Admin workspace</small></div></div>
+        <button class="button button--ghost" id="logout-button" type="button">Sign out</button>
+      </header>
+      <div class="workspace-content">
+        <div class="page-heading">
+          <div><p class="eyebrow">Project pipeline</p><h1>Customer enquiries</h1><p id="admin-status" class="status-line" role="status">Loading enquiries...</p></div>
+          <button class="button button--dark" id="retry-button" type="button" hidden>Retry loading</button>
+        </div>
+        <section class="summary-grid" aria-label="Enquiry summary">
+          <article><span>Total enquiries</span><strong id="total-count">0</strong></article>
+          <article><span>With uploads</span><strong id="upload-count">0</strong></article>
+          <article><span>Latest enquiry</span><strong id="latest-date">—</strong></article>
+        </section>
+        <div class="toolbar">
+          <label class="search-field"><span class="sr-only">Search enquiries</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg><input id="enquiry-search" type="search" placeholder="Search name, service, location or email" /></label>
+          <label class="sort-field"><span>Sort</span><select id="sort-order"><option value="received-desc">Newest first</option><option value="received-asc">Oldest first</option><option value="start-asc">Expected start</option></select></label>
+          <span id="visible-count" aria-live="polite"></span>
+        </div>
+        <section id="enquiry-list" aria-label="Customer enquiries"></section>
+      </div>
     </main>
+
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #142027; background: #eef2f0; }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { min-width: 320px; min-height: 100vh; margin: 0; background: #eef2f0; }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .brand-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: .75rem; background: #ffd21c; color: #101820; font-size: .9rem; font-weight: 950; letter-spacing: -.08em; }
+      .brand-mark span { color: #805b00; }
+      .eyebrow { margin: 0 0 .7rem; color: #805b00; font-size: .7rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; color: #101820; font-size: clamp(2rem, 4vw, 3.8rem); letter-spacing: -.06em; line-height: .96; }
+      .intro { max-width: 34rem; margin: 1rem 0 0; color: #52605d; line-height: 1.6; }
+      .auth-screen { display: grid; min-height: 100vh; place-items: center; padding: 1.25rem; background: radial-gradient(circle at 80% 10%, #26363b 0, #101820 45%, #0a1015 100%); }
+      .auth-card { width: min(100%, 28rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid rgb(255 255 255 / 14%); border-radius: 1.25rem; background: #f7f8f4; box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
+      .auth-card .brand-mark { margin-bottom: 2rem; }
+      .auth-card h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+      .auth-form { display: grid; gap: 1rem; margin-top: 2rem; }
+      .auth-form label { display: grid; gap: .45rem; color: #26363b; font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
+      .auth-form input, .sort-field select { min-height: 2.8rem; padding: .7rem .75rem; border: 1px solid #bfcac2; border-radius: .5rem; background: white; color: #101820; outline: none; }
+      .auth-form input:focus, .sort-field select:focus, .search-field input:focus { border-color: #805b00; box-shadow: 0 0 0 3px rgb(255 210 28 / 32%); }
+      .button { min-height: 2.6rem; padding: .65rem .9rem; border: 1px solid transparent; border-radius: .45rem; font-size: .78rem; font-weight: 850; }
+      .button--dark { background: #101820; color: #f7f8f4; }
+      .button--ghost { border-color: rgb(255 255 255 / 22%); background: transparent; color: #f7f8f4; }
+      .button:hover, .button:focus-visible { background: #ffd21c; color: #101820; }
+      .form-message { min-height: 1.2rem; margin: 0; color: #8a2e20; font-size: .82rem; }
+      .workspace[hidden], .auth-screen[hidden] { display: none; }
+      .workspace-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; padding: .8rem clamp(1rem, 3vw, 3rem); background: #101820; color: #f7f8f4; }
+      .workspace-brand { display: flex; align-items: center; gap: .75rem; }
+      .workspace-brand strong, .workspace-brand small { display: block; }
+      .workspace-brand strong { font-size: .9rem; }
+      .workspace-brand small { margin-top: .15rem; color: #b9c4be; font-size: .72rem; }
+      .workspace-content { width: min(100% - 2rem, 1440px); margin: 0 auto; padding: clamp(2rem, 5vw, 4.5rem) 0; }
+      .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+      .status-line { margin: .75rem 0 0; color: #66736f; font-size: .85rem; }
+      .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 2.5rem 0 1.25rem; }
+      .summary-grid article { display: grid; gap: .5rem; padding: 1rem 1.1rem; border: 1px solid #d8e0db; border-radius: .75rem; background: #f7f8f4; }
+      .summary-grid span { color: #66736f; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+      .summary-grid strong { color: #101820; font-size: 1.8rem; letter-spacing: -.05em; }
+      .toolbar { display: flex; align-items: end; gap: .75rem; margin: 2rem 0 .8rem; }
+      .search-field { position: relative; flex: 1; max-width: 34rem; }
+      .search-field svg { position: absolute; top: .8rem; left: .75rem; width: 1rem; height: 1rem; fill: none; stroke: #66736f; stroke-linecap: round; stroke-width: 1.8; }
+      .search-field input { width: 100%; min-height: 2.7rem; padding: .65rem .75rem .65rem 2.3rem; border: 1px solid #c8d0cc; border-radius: .5rem; background: #f7f8f4; outline: none; }
+      .sort-field { display: grid; gap: .35rem; color: #66736f; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+      .sort-field select { min-width: 10rem; min-height: 2.7rem; padding: .65rem .75rem; }
+      #visible-count { margin-left: auto; color: #66736f; font-size: .8rem; }
+      .enquiry-list { display: grid; gap: .75rem; }
+      .enquiry-card { overflow: hidden; border: 1px solid #d8e0db; border-radius: .75rem; background: #f7f8f4; }
+      .enquiry-summary { display: grid; grid-template-columns: 1.1fr 1.25fr 1fr .9fr auto; gap: 1rem; align-items: start; padding: 1rem 1.1rem; }
+      .enquiry-summary > div { min-width: 0; }
+      .field-label { display: block; margin-bottom: .3rem; color: #66736f; font-size: .65rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+      .field-value { color: #142027; font-size: .82rem; line-height: 1.4; overflow-wrap: anywhere; }
+      .client-name { font-weight: 850; }
+      .contact-stack { display: grid; gap: .2rem; }
+      .contact-stack a, .file-link { color: #5e4700; font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
+      .contact-stack a:hover, .contact-stack a:focus-visible, .file-link:hover, .file-link:focus-visible { color: #101820; text-decoration: underline; }
+      .status-select { max-width: 8rem; padding: .4rem .5rem; border: 1px solid #bfcac2; border-radius: .4rem; background: #e9f4e9; color: #245b35; font: inherit; font-size: .72rem; font-weight: 800; }
+      .file-link { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; }
+      .file-link svg { width: .85rem; height: .85rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+      .enquiry-details { padding: 0 1.1rem 1rem; }
+      .enquiry-details-inner { padding: .85rem 1rem; border-left: 3px solid #26363b; border-radius: .35rem; background: #e9eeeb; }
+      .enquiry-details strong { display: block; margin-bottom: .35rem; color: #26363b; font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; }
+      .enquiry-details p { margin: 0; color: #3e4d4a; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .file-list { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid #d4ddd8; }
+      .empty-state { padding: 3rem 1rem; border: 1px dashed #bfcac2; border-radius: .75rem; color: #66736f; text-align: center; }
+      .error-state { color: #8a2e20; }
+      @media (max-width: 900px) { .workspace-content { width: min(100% - 1.5rem, 720px); } .page-heading { align-items: start; flex-direction: column; } .summary-grid { grid-template-columns: repeat(3, 1fr); } .enquiry-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .enquiry-summary > div:last-child { grid-column: 1 / -1; } }
+      @media (max-width: 600px) { .workspace-header { min-height: 4.5rem; } .summary-grid { gap: .5rem; } .summary-grid article { padding: .75rem; } .summary-grid strong { font-size: 1.35rem; } .toolbar { align-items: stretch; flex-direction: column; } .sort-field select, .search-field { max-width: none; width: 100%; } #visible-count { margin-left: 0; } .enquiry-summary { grid-template-columns: 1fr; gap: .8rem; } .enquiry-summary > div:last-child { grid-column: auto; } }
+    </style>
+
     <script type="module">
-      const status = document.querySelector('#admin-status');
+      const loginPanel = document.querySelector('#login-panel');
+      const dashboardPanel = document.querySelector('#dashboard-panel');
+      const apiBase = import.meta.env.VITE_API_BASE_URL || '';
+      const loginForm = document.querySelector('#admin-login-form');
+      const loginStatus = document.querySelector('#login-status');
+      const statusMessage = document.querySelector('#admin-status');
       const list = document.querySelector('#enquiry-list');
-      fetch('/api/admin/enquiries', { headers: { Accept: 'application/json' } })
-        .then(async (response) => {
-          const data = await response.json();
-          if (!response.ok) throw new Error(data.message || data.error || 'Admin storage is not configured.');
-          status.textContent = `${data.enquiries.length} enquiries loaded.`;
-          list.innerHTML = data.enquiries.map((enquiry) => `<article><h2>${enquiry.fullName}</h2><p>${enquiry.requiredService} · ${enquiry.location}</p></article>`).join('');
-        })
-        .catch((error) => {
-          status.textContent = error.message;
-          status.className = 'admin-error';
+      const search = document.querySelector('#enquiry-search');
+      const sort = document.querySelector('#sort-order');
+      const visibleCount = document.querySelector('#visible-count');
+      const retry = document.querySelector('#retry-button');
+      const totalCount = document.querySelector('#total-count');
+      const uploadCount = document.querySelector('#upload-count');
+      const latestDate = document.querySelector('#latest-date');
+      let enquiries = [];
+
+      const value = (item) => String(item ?? '');
+      const dateValue = (item) => item.createdAt ? new Date(item.createdAt) : new Date(0);
+      const showLogin = () => { loginPanel.hidden = false; dashboardPanel.hidden = true; };
+      const showDashboard = () => { loginPanel.hidden = true; dashboardPanel.hidden = false; loadEnquiries(); };
+      const makeIcon = () => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" /></svg>';
+
+      const updateSummary = () => {
+        totalCount.textContent = enquiries.length;
+        uploadCount.textContent = enquiries.filter((item) => item.files?.length).length;
+        latestDate.textContent = enquiries.length ? dateValue([...enquiries].sort((a, b) => dateValue(b) - dateValue(a))[0]).toLocaleDateString() : '—';
+      };
+
+      const render = () => {
+        const query = search.value.trim().toLowerCase();
+        const filtered = enquiries.filter((item) => [item.fullName, item.phone, item.email, item.location, item.requiredService, item.projectType, item.startDate, item.projectDescription, ...(item.files || []).map((file) => file.filename)].join(' ').toLowerCase().includes(query));
+        const ordered = [...filtered].sort((a, b) => sort.value === 'received-asc' ? dateValue(a) - dateValue(b) : sort.value === 'start-asc' ? value(a.startDate).localeCompare(value(b.startDate)) : dateValue(b) - dateValue(a));
+        visibleCount.textContent = `${ordered.length} of ${enquiries.length} shown`;
+        list.replaceChildren();
+        if (!ordered.length) { const empty = document.createElement('p'); empty.className = 'empty-state'; empty.textContent = query ? 'No enquiries match your search.' : 'No customer enquiries have been submitted yet.'; list.append(empty); return; }
+
+        ordered.forEach((item) => {
+          const card = document.createElement('article'); card.className = 'enquiry-card';
+          const summary = document.createElement('div'); summary.className = 'enquiry-summary';
+          const client = document.createElement('div'); client.innerHTML = `<span class="field-label">Client</span><span class="field-value client-name"></span>`; client.querySelector('.client-name').textContent = value(item.fullName);
+          const contact = document.createElement('div'); contact.innerHTML = '<span class="field-label">Contact</span><span class="contact-stack"></span>'; const contactStack = contact.querySelector('.contact-stack');
+          const phone = document.createElement('a'); phone.href = `tel:${value(item.phone)}`; phone.textContent = value(item.phone); const email = document.createElement('a'); email.href = `mailto:${value(item.email)}`; email.textContent = value(item.email); contactStack.append(phone, email);
+          const scope = document.createElement('div'); scope.innerHTML = `<span class="field-label">Service / scope</span><span class="field-value"></span>`; scope.querySelector('.field-value').textContent = `${value(item.requiredService)} · ${value(item.projectType)}`;
+          const location = document.createElement('div'); location.innerHTML = `<span class="field-label">Location / start</span><span class="field-value"></span>`; location.querySelector('.field-value').textContent = `${value(item.location)} · ${value(item.startDate)}`;
+          const state = document.createElement('div'); state.innerHTML = '<span class="field-label">Status</span>'; const select = document.createElement('select'); select.className = 'status-select'; select.setAttribute('aria-label', `Status for ${value(item.fullName)}`);
+          ['New', 'In Progress', 'Contacted', 'Closed'].forEach((status) => { const option = document.createElement('option'); option.value = status; option.textContent = status; option.selected = status === (item.status || 'New'); select.append(option); });
+          select.addEventListener('change', async () => { select.disabled = true; try { const response = await fetch(`${apiBase}/api/admin/enquiries/${item._id}/status`, { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: select.value }) }); if (!response.ok) throw new Error(); item.status = select.value; } catch { select.value = item.status || 'New'; statusMessage.textContent = 'Status update failed. Please try again.'; } finally { select.disabled = false; } }); state.append(select);
+          summary.append(client, contact, scope, location, state);
+
+          const details = document.createElement('div'); details.className = 'enquiry-details';
+          const detailsInner = document.createElement('div'); detailsInner.className = 'enquiry-details-inner'; detailsInner.innerHTML = '<strong>Project details</strong><p></p>'; detailsInner.querySelector('p').textContent = value(item.projectDescription);
+          if (item.files?.length) { const files = document.createElement('div'); files.className = 'file-list'; item.files.forEach((file) => { const link = document.createElement('a'); link.className = 'file-link'; link.href = `${apiBase}${file.downloadUrl}`; link.target = '_blank'; link.rel = 'noopener'; link.title = value(file.filename); link.innerHTML = `${makeIcon()}<span></span>`; link.querySelector('span').textContent = value(file.filename); files.append(link); }); detailsInner.append(files); }
+          details.append(detailsInner); card.append(summary, details); list.append(card);
         });
+      };
+
+      async function loadEnquiries() {
+        retry.hidden = true; statusMessage.className = 'status-line'; statusMessage.textContent = 'Loading enquiries...';
+        try { const response = await fetch(`${apiBase}/api/admin/enquiries`, { credentials: 'include', headers: { Accept: 'application/json' } }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to load enquiries.'); enquiries = data.enquiries || []; updateSummary(); statusMessage.textContent = `${enquiries.length} ${enquiries.length === 1 ? 'enquiry' : 'enquiries'} loaded.`; render(); } catch (error) { statusMessage.className = 'status-line error-state'; statusMessage.textContent = error.message || 'Unable to load enquiries.'; retry.hidden = false; }
+      }
+
+      search.addEventListener('input', render); sort.addEventListener('change', render); retry.addEventListener('click', loadEnquiries);
+      loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginStatus.textContent = 'Signing in...'; try { const response = await fetch(`${apiBase}/api/admin/login`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(loginForm))) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Sign in failed.'); loginStatus.textContent = ''; showDashboard(); } catch (error) { loginStatus.textContent = error.message || 'Server unavailable. Please try again.'; } });
+      document.querySelector('#logout-button').addEventListener('click', async () => { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); showLogin(); });
+      fetch(`${apiBase}/api/admin/session`, { credentials: 'include' }).then((response) => response.ok ? showDashboard() : showLogin()).catch(showLogin);
     </script>
   </body>
 </html>

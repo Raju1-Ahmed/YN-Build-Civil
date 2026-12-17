@@ -6,13 +6,7 @@
   directory = "netlify/functions"
 
 [[redirects]]
-  from = "/api/submit-enquiry"
-  to = "/.netlify/functions/submit-enquiry"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/admin/enquiries"
-  to = "/.netlify/functions/admin-enquiries"
+  from = "/api/*"
+  to = "https://yn-build-civil-server.onrender.com/api/:splat"
   status = 200
   force = true

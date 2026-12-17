@@ -23,7 +23,7 @@ const trackingConfig = {
   gtmId: import.meta.env.VITE_GTM_ID || '',
   ga4Id: import.meta.env.VITE_GA4_ID || '',
   metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
-  endpoint: import.meta.env.VITE_QUOTE_ENDPOINT || '/api/submit-enquiry',
+  endpoint: import.meta.env.VITE_QUOTE_ENDPOINT || `${import.meta.env.VITE_API_BASE_URL || ''}/api/submit-enquiry`,
 };
 
 const hasTrackingConsent = () => window.localStorage.getItem('yn_tracking_consent') === 'granted';
@@ -377,6 +377,13 @@ const quoteForm = document.querySelector('#quote-form');
 const serviceSelect = document.querySelector('#required-service');
 const projectTypeSelect = document.querySelector('#project-type');
 const formStatus = document.querySelector('#form-status');
+const quoteSuccessModal = document.querySelector('#quote-success-modal');
+const closeQuoteModal = () => quoteSuccessModal?.close();
+
+quoteSuccessModal?.querySelector('[data-close-quote-modal]')?.addEventListener('click', closeQuoteModal);
+quoteSuccessModal?.addEventListener('click', (event) => {
+  if (event.target === quoteSuccessModal) closeQuoteModal();
+});
 
 serviceSelect?.addEventListener('change', () => {
   const options = projectTypesByService[serviceSelect.value] || [];
@@ -430,6 +437,7 @@ quoteForm?.addEventListener('submit', async (event) => {
       formStatus.className = 'form-status form-status--success';
       formStatus.textContent = 'Thanks — your enquiry has been sent. Our team will review the details and contact you soon.';
     }
+    quoteSuccessModal?.showModal();
     trackEvent({ event: 'quote_form_submit', service: formData.get('requiredService') });
   } catch (error) {
     console.error(error);
