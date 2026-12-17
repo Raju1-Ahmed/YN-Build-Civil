@@ -179,7 +179,7 @@
 
       search.addEventListener('input', render); sort.addEventListener('change', render); retry.addEventListener('click', loadEnquiries);
       loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginStatus.textContent = 'Signing in...'; try { const response = await fetch(`${apiBase}/api/admin/login`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(loginForm))) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Sign in failed.'); loginStatus.textContent = ''; showDashboard(); } catch (error) { loginStatus.textContent = error.message || 'Server unavailable. Please try again.'; } });
-      document.querySelector('#logout-button').addEventListener('click', async () => { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); showLogin(); });
+      document.querySelector('#logout-button').addEventListener('click', async () => { await fetch(`${apiBase}/api/admin/logout`, { method: 'POST', credentials: 'include' }); window.location.assign('/'); });
       fetch(`${apiBase}/api/admin/session`, { credentials: 'include' }).then((response) => response.ok ? showDashboard() : showLogin()).catch(showLogin);
     </script>
   </body>
