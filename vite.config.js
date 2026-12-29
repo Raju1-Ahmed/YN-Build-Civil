@@ -17,6 +17,7 @@ const pageInputs = [
   'admin/enquiries.html',
   'privacy.html',
   'terms.html',
+  '404.html',
 ].reduce((inputs, page) => {
   inputs[page.replace('.html', '')] = resolve(process.cwd(), page);
   return inputs;

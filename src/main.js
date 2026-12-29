@@ -17,6 +17,14 @@ import newBuildFinishedImage from './assets/5_New_Builds_and_House_Land_Packages
 import renovationExtensionImage from './assets/5_New_Builds_and_House_Land_Packages/04_new_build_brickwork_and_framing.webp';
 import renovationImprovementImage from './assets/5_New_Builds_and_House_Land_Packages/05_house_and_land_packages_finished_homes_1.webp';
 
+const dismissPageLoader = () => {
+  document.documentElement.classList.add('page-ready');
+  window.setTimeout(() => document.querySelector('[data-page-loader]')?.remove(), 280);
+};
+
+if (document.readyState === 'complete') dismissPageLoader();
+else window.addEventListener('load', dismissPageLoader, { once: true });
+
 window.dataLayer = window.dataLayer || [];
 
 const trackingConfig = {

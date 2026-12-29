@@ -44,6 +44,48 @@ body {
   color: var(--color-ink);
 }
 
+.page-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  background: var(--color-ink-deep);
+  color: var(--color-copy-on-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.page-loader__mark {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  margin-inline: auto;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 1rem;
+  letter-spacing: -0.08em;
+  animation: page-loader-pulse 900ms ease-in-out infinite alternate;
+}
+
+.page-ready .page-loader {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes page-loader-pulse {
+  from { transform: scale(0.94); opacity: 0.65; }
+  to { transform: scale(1); opacity: 1; }
+}
+
 .back-to-top {
   position: fixed;
   right: clamp(1rem, 2.5vw, 2rem);
@@ -167,13 +209,53 @@ a {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  width: min(230px, 48vw);
+  width: min(310px, 55vw);
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.brand__mark {
+  display: grid;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 46px;
+  place-items: center;
+  overflow: hidden;
 }
 
 .brand__logo {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand__copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.16rem;
+  color: var(--color-surface);
+  line-height: 1;
+}
+
+.brand__copy strong {
+  overflow: hidden;
+  color: var(--color-surface);
+  font-size: clamp(0.78rem, 1.5vw, 0.98rem);
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand__copy small {
+  overflow: hidden;
+  color: var(--color-accent);
+  font-size: clamp(0.42rem, 0.75vw, 0.54rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .primary-navigation {
@@ -1087,7 +1169,7 @@ a {
 }
 
 .site-footer .brand__logo {
-  width: min(205px, 100%);
+  width: 100%;
 }
 
 .site-footer__brand-block p {
@@ -3353,6 +3435,28 @@ a {
   line-height: 0.95;
 }
 
+.legal-page__updated {
+  margin: 1rem 0 2rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.legal-page address {
+  margin: 1.5rem 0 2rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.legal-page address a,
+.legal-page__content a {
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
 .legal-page h2 {
   margin: 3rem 0 0.8rem;
   font-size: 1.5rem;
@@ -3366,6 +3470,39 @@ a {
 
 .legal-page ul {
   padding-left: 1.2rem;
+}
+
+.legal-page__note {
+  margin-top: 3rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+  font-size: 0.92rem;
+}
+
+.not-found-page__main {
+  display: grid;
+  min-height: calc(100vh - 152px);
+  align-items: center;
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.not-found-page__content {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+.not-found-page__content h1 {
+  max-width: 8ch;
+  color: var(--color-surface);
+  font-size: clamp(4rem, 11vw, 9rem);
+}
+
+.not-found-page__content > p:not(.section-eyebrow) {
+  max-width: 42ch;
+  margin: 1.5rem 0 2rem;
+  color: var(--color-copy-on-dark);
+  line-height: 1.7;
 }
 
 .quote-hero {
@@ -3941,6 +4078,27 @@ a {
 @media (max-width: 580px) {
   .container {
     width: min(100% - 28px, 1240px);
+  }
+
+  .brand {
+    width: min(250px, 68vw);
+    gap: 0.45rem;
+  }
+
+  .brand__mark {
+    flex-basis: 46px;
+    width: 46px;
+    height: 40px;
+  }
+
+  .brand__copy strong {
+    font-size: 0.68rem;
+    letter-spacing: 0.035em;
+  }
+
+  .brand__copy small {
+    font-size: 0.36rem;
+    letter-spacing: 0.045em;
   }
 
   .utility-bar__inner {
